@@ -178,7 +178,7 @@ local MiscMenuObjects = {
         Text = "Auto Join";
         Callback = function(Value)
             if Value then
-                --Events:JoinServer()
+                Events:JoinServer()
             end
         end
     }),
