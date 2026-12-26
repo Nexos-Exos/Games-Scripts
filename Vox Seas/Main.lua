@@ -33,10 +33,6 @@ local function WaitForInstance(Path: Instance, Name: string)
 end
 
 function Events:JoinServer()
-    if not genv.ServerCode or genv.ServerCode == "" then
-        return warn("[Auto-Join] Please SET a code")
-    end
-
     local NetworkInstances  = WaitForInstance(ReplicatedStorage, "NetworkInstances")
     local RemoteFunctions   = WaitForInstance(NetworkInstances, "RemoteFunctions")
     local Event             = WaitForInstance(RemoteFunctions, "ServerList")
@@ -215,9 +211,9 @@ do
   -- use case for doing it this way:
   -- a script hub could have themes in a global folder
   -- and game configs in a separate folder per game
-  ThemeManager:SetFolder("MyScriptHub")
-  SaveManager:SetFolder("MyScriptHub/specific-game")
-  SaveManager:SetSubFolder("specific-place") -- if the game has multiple places inside of it (for example: DOORS)
+  ThemeManager:SetFolder("Rye Hub")
+  SaveManager:SetFolder("Rye Hub/Vox Seas")
+  --SaveManager:SetSubFolder("specific-place") -- if the game has multiple places inside of it (for example: DOORS)
   -- you can use this to save configs for those places separately
   -- The path in this script would be: MyScriptHub/specific-game/settings/specific-place
   -- [ This is optional ]
