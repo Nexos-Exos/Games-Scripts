@@ -174,15 +174,15 @@ local MiscMenuObjects = {
             genv.ServerCode = Value
         end
     }),
-    ["Auto Join Toggle"] = Boxes["Misc Menu"]:AddToggle("Button", {
+    ["Auto Join Toggle"] = Boxes["Misc Menu"]:AddToggle("Join Toggle", {
         Text = "Auto Join";
         Callback = function(Value)
             if Value then
-                Events:JoinServer()
+                --Events:JoinServer()
             end
         end
     }),
-    ["Auto Enter Game Toggle"] = Boxes["Misc Menu"]:AddToggle("Button", {
+    ["Auto Enter Game Toggle"] = Boxes["Misc Menu"]:AddToggle("Enter Toggle", {
         Text = "Auto Play";
         Callback = function(Value)
             if Value then
