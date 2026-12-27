@@ -32,6 +32,20 @@ local function WaitForInstance(Path: Instance, Name: string)
     end
 end
 
+local function FireButton(Button: GuiObject)
+    if Button == nil or not Button then
+        return warn("Button is either nil or false")
+    end
+
+    GuiService.SelectedObject = Button
+
+    VirtualInput:SendKeyEvent(true, Enum.KeyCode.Return, false, game)
+    VirtualInput:SendKeyEvent(false, Enum.KeyCode.Return, false, game)
+
+    task.wait(0.1)
+    GuiService.SelectedObject = nil
+end
+
 function Events:JoinServer()
     local NetworkInstances  = WaitForInstance(ReplicatedStorage, "NetworkInstances")
     local RemoteFunctions   = WaitForInstance(NetworkInstances, "RemoteFunctions")
@@ -49,6 +63,20 @@ function Events:EnterGame()
     local Event             = WaitForInstance(RemoteEvents, "StartGame")
 
     Event:FireServer()
+end
+
+function Events:AutoAcceptParty()
+    local ScreenGuis    = WaitForInstance(Player.PlayerGui, "ScreenGuis")
+    local MainUI        = WaitForInstance(ScreenGuis, "MainUI")
+    local InviteHud     = WaitForInstance(MainUI, "PartyInviteHUD")
+    if not InviteHud.visible then return end
+
+    for i, ImgButton in next, InviteHud:QueryDescendants("ImageButton") do
+        if ImgButton.Name == "AcceptButton" then
+            FireButton(ImgButton)
+            break
+        end
+    end
 end
 
 -- [[ UI Library ]] --
@@ -199,7 +227,24 @@ local MiscMenuObjects = {
             end
         end
     }),
+    genv.AcceptParty;
+    ["Auto Accept Party"] = Boxes["Misc Menu"]:AddToggle("Accept Party", {
+        Text = "Auto Accept Party";
+        Callback = function(Value)
+            genv.AcceptParty = Value
+        end
+    }),
 }
+
+-- [[ Loops ]] --
+
+task.spawn(function()
+    while twait(1) do
+        if genv.AcceptParty then
+            Events:AutoAcceptParty()
+        end
+    end
+end)
 
 -- [[ Library Managers ]] --
 do
