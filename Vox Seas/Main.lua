@@ -72,6 +72,19 @@ local Window = Library:CreateWindow({
 	ShowCustomCursor = true;
 })
 
+getgenv().WindowState = false
+local ToggleButton = Library:AddDraggableButton("Toggle UI", function(self)
+	if not getgenv().WindowState then
+		warn("[WindowState] invisible")
+		Window:Toggle(false)
+		getgenv().WindowState = true
+	else
+		warn("[WindowState] visible")
+		Window:Toggle(true)
+		getgenv().WindowState = false
+	end
+end)
+
 local Tabs = {
   ["Main"]          = Window:AddTab("Main", "Unnamed");
   ["Items"]         = Window:AddTab("Items", "Unnamed");
