@@ -104,7 +104,8 @@ function FireClick(Object)
   warn("La Cicked on:", Object)
 end
 
-function JoinGame()
+function JoinGame(Bool)
+  if not Bool then return end
   if not placeId == IDS["Menu"] then return warn("gubby OVER") end
   
   if not genv.Server or not genv.Place then
@@ -409,10 +410,7 @@ local ServerMenuObjects = {
     Text = "Auto Join";
     Callback = function(Value)
       warn("Auto Join changed to:", Value)
-      
-      if Value then
-        JoinGame()
-      end
+      JoinGame(Value)
     end
   }),
 }
