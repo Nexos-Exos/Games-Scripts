@@ -410,6 +410,7 @@ local ServerMenuObjects = {
     Text = "Auto Join";
     Callback = function(Value)
       warn("Auto Join changed to:", Value)
+      while not genv.Server or genv.Place do twait() end
       JoinGame(Value)
     end
   }),
