@@ -123,15 +123,24 @@ function JoinGame(Bool)
   end
 
   if genv.Place then
-    tspawn(function()    
-      local Types = WaitForInstance(PlayerGui, "chooseType")
-      local Frame = WaitForInstance(Types, "Frame")
-      local Options = WaitForInstance(Frame, "Options")
-      local Button = Options[genv.Place]
+    tspawn(function()
+      if genv.Place == "Sea 1" or genv.Place == "Sea 2" then
+        local Types   = WaitForInstance(PlayerGui, "chooseType")
+        local Frame   = WaitForInstance(Types, "Frame")
+        local Options = WaitForInstance(Frame, "Options")
+        local Button  = Options["Regular"]
 
-      FireClick(Button)
+        FireClick(Button)
+      else
+        local Types   = WaitForInstance(PlayerGui, "chooseType")
+        local Frame   = WaitForInstance(Types, "Frame")
+        local Options = WaitForInstance(Frame, "Options")
+        local Button  = Options[genv.Place]
 
-      if genv.Sea2 then
+        FireClick(Button)
+      end
+
+      --[[if genv.Sea2 then
         local ConfirmationPrompt = WaitForInstance(PlayerGui, "ConfirmationPrompt")
         local Main = WaitForInstance(ConfirmationPrompt, "Main")
         local Frame = WaitForInstance(Main, "OptionsFrame")
@@ -144,7 +153,7 @@ function JoinGame(Bool)
           local Button = WaitForInstance(Frame, "Second Sea")
 
           FireClick(Button)
-      end
+      end]]
     end)
   end
 end
@@ -410,7 +419,7 @@ local ServerMenuObjects = {
     Text = "Auto Join";
     Callback = function(Value)
       warn("Auto Join changed to:", Value)
-      while not genv.Server or genv.Place do twait() end
+      while not genv.Server or not genv.Place do twait() end
       JoinGame(Value)
     end
   }),
