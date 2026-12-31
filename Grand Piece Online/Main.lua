@@ -75,6 +75,7 @@ local RejectSitting = {}
 
 function RejectSitting:Init()
   genv.RejectSitting = true
+  warn("[RejectSitting] have been initialized")
   
   tspawn(function()
     while twait(.5) do
@@ -90,21 +91,21 @@ end
 
 function RejectSitting:Stop()
   genv.RejectSitting = false
-  warn("RejectSitting have been stopped (w larps)")
+  warn("[RejectSitting] have been stopped")
 end
 
-function WaitForInstance(Path, Name)
+local function WaitForInstance(Path, Name)
   while twait() do
     if Path and Path:FindFirstChild(Name) then return Path[Name] end
   end
 end
 
-function FireClick(Object)
-  firesignal(Object.MouseButton1Click)
-  warn("La Cicked on:", Object)
+local function FireClick(Object)
+  firesignal(Object.Activated)
+  warn("[FireClick] Clicked on:", Object)
 end
 
-function JoinGame(Bool)
+local function JoinGame(Bool)
   if not Bool then return end
   if not placeId == IDS["Menu"] then return warn("gubby OVER") end
   
@@ -158,47 +159,42 @@ function JoinGame(Bool)
   end
 end
 
-function OpenInventory()
-  local HUD = WaitForInstance(PlayerGui, "HUD")
-  if not HUD then return end
-  local Main = WaitForInstance(HUD, "Main")
-  if not Main then return end
-  local Buttons = WaitForInstance(Main, "Buttons")
-  if not Buttons then return end
-  local Menu = WaitForInstance(Buttons, "Menu")
-  if not Menu then return end
+local function OpenInventory()
+  VirtualInput:SendKeyEvent(true, Enum.KeyCode.M, false, game)
+  VirtualInput:SendKeyEvent(false, Enum.KeyCode.M, false, game)
 
-  FireClick(Menu)
+  local MenuWheel = WaitForInstance(Player.PlayerGui, "MenuWheel")
+  local Button = nil
+  for i, Buttons in next, MenuWheel:QueryDescendants("ImageButton") do
+    if Buttons.Name == "Inventory" then
+        Button = Buttons
+        break
+    end
+  end
+  if Button == nil then return end
 
-  twait(.5)
-
-  local MenuWheel = WaitForInstance(PlayerGui, "MenuWheel")
-  if not MenuWheel then return end
-  local WheelMain = WaitForInstance(MenuWheel, "Main")
-  if not WheelMain then return end
-  local WheelButtons = WaitForInstance(WheelMain, "Buttons")
-  if not WheelButtons then return end
-  local Inventory = WaitForInstance(WheelButtons, "Inventory")
-  if not Inventory then return end
-
-  FireClick(Inventory)
+  twait(1)
+  warn("[OpenInventory] Passed all steps")
+  FireClick(Button)
 end
 
-function GetRandomLegFish()
-  local Inventory = WaitForInstance(PlayerGui, "Inventory")
+local function GetRandomLegFish()
+  local Inventory = WaitForInstance(Player.PlayerGui, "Inventory")
   if not Inventory then return end
   local Main = WaitForInstance(Inventory, "Main")
   if not Main then return end
   local MainInventory = WaitForInstance(Main, "Inventory")
   if not MainInventory then return end
   Main.Visible = true
-  local List = WaitForInstance(MainInventory, "List")
-  if not List then return end
-
-  print("Inventory:", Inventory, " | ", "Main:", Main, " | ", "MainInventory:", MainInventory, " | ", "Items List:", List)
+  local Results = WaitForInstance(MainInventory, "Results")
+  if not Results then return end
+  local List = WaitForInstance(Results, "List")
 
   for i, v in next, List:GetChildren() do
-    if table.find(LegFishes, v.Name) then return v end
+    if table.find(LegFishes, v.Name) then
+        warn("[GetRandomLegFish] found fish")
+        return v
+    end
   end
 
   return false
