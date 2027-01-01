@@ -19,16 +19,10 @@ Dependencies:Init()
 Events:Init()
 
 local function WaitForInstance(Path: Instance, Name: string)
-    local Timer = 0
-
     while twait(.5) do
         if Path and Path:FindFirstChild(Name) then 
             return Path[Name]
-        else
-            Timer += 1
         end
-
-        if Timer == 60 then return false end
     end
 end
 
