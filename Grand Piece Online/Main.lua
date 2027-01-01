@@ -131,14 +131,14 @@ local function JoinGame(Bool)
         local Options = WaitForInstance(Frame, "Options")
         local Button  = Options["Regular"]
 
-        FireClick(Button)
+        firesignal(Button.MouseButton1Click)
       else
         local Types   = WaitForInstance(PlayerGui, "chooseType")
         local Frame   = WaitForInstance(Types, "Frame")
         local Options = WaitForInstance(Frame, "Options")
         local Button  = Options[genv.Place]
 
-        FireClick(Button)
+        firesignal(Button.MouseButton1Click)
       end
 
       --[[if genv.Sea2 then
